@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F6F4EF;
+  --color-surface: #FFFEFB;
+  --color-inset: #EFECE4;
+  --color-border-soft: #E6E1D6;
+  --color-border-strong: #D6CFC1;
+  --color-ink: #1C1917;
+  --color-ink-secondary: #57534E;
+  --color-ink-muted: #78716C;
+  --color-accent: #C2572D;
+  --color-accent-hover: #A94620;
+  --color-accent-soft: #F9EBE4;
+  --color-sage: #3D7A5A;
+  --color-sage-soft: #E7F2EC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F6F4EF;
+    color: #1C1917;
+    font-family: var(--font-sans);
+  }
+
+  html.dark {
+    background-color: #141210;
+    color: #F5F2EB;
+  }
+
+  body {
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(194, 87, 45, 0.05), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(61, 122, 90, 0.045), transparent 34%);
+    background-attachment: fixed;
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(224, 122, 82, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(111, 178, 143, 0.06), transparent 34%);
+  }
+}
+
+/* Warm neutral bento card primitive */
+.bento-card {
+  background-color: #FFFEFB;
+  border: 1px solid #E6E1D6;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 2px rgba(28, 25, 23, 0.03),
+    0 8px 24px -16px rgba(28, 25, 23, 0.08);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 280ms ease;
+}
+
+.dark .bento-card {
+  background-color: #1C1916;
+  border-color: #2E2A25;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 12px 28px -18px rgba(0, 0, 0, 0.5);
+}
+
+.bento-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: #D2C9B8;
+  box-shadow:
+    0 2px 6px rgba(28, 25, 23, 0.04),
+    0 16px 32px -18px rgba(28, 25, 23, 0.14);
+}
+
+.dark .bento-card-interactive:hover {
+  border-color: #423C34;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 18px 36px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle dot grid backdrop for showcase tiles */
+.dot-grid {
+  background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dark .dot-grid {
+  background-image: radial-gradient(rgba(245, 242, 235, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Gentle entrance animation */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: riseIn 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Modal fade/scale */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal {
+  animation: modalIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft pulse for live availability dot */
+@keyframes softPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(61, 122, 90, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(61, 122, 90, 0);
+  }
+}
+
+.pulse-sage {
+  animation: softPulse 2.4s ease-in-out infinite;
+}
